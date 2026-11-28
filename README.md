@@ -7,68 +7,33 @@ Sistema web de gerenciamento de empréstimos de livros, desenvolvido para o Proj
 
 ## Sobre o projeto
 
-O BookLoan é uma biblioteca virtual onde leitores podem consultar livros e solicitar empréstimos por 14 dias. Bibliotecários podem gerenciar o acervo, os empréstimos e os usuários.
+O BookLoan é uma biblioteca virtual. O leitor consulta o acervo e pede um livro emprestado por 14 dias. O bibliotecário cuida dos livros, dos empréstimos e dos leitores. O banco de dados fica na nuvem, no Supabase (DBaaS), e o site conversa com ele em tempo real.
+
+## Como acessar
+
+Site publicado: 
+Para rodar localmente: configure o `.env` (veja o `.env.example`), rode `npm install` e depois `npm run dev`.
 
 ## Tecnologias
 
-- React + Vite
-- Supabase (PostgreSQL, autenticação e RLS)
-- supabase-js
-- Vercel
+React com Vite, Supabase (PostgreSQL, login e regras de acesso), supabase-js e Vercel.
 
 ## Funcionalidades
 
-**Leitor**
-- Consultar o acervo e os detalhes dos livros.
-- Solicitar empréstimos.
-- Acompanhar seus empréstimos.
-
-**Bibliotecário**
-- Cadastrar, editar e excluir livros.
-- Gerenciar empréstimos e devoluções.
-- Alterar prazos.
-- Gerenciar leitores.
+- **Leitor:** ver o acervo, abrir os detalhes de um livro, solicitar empréstimo e acompanhar os seus empréstimos.
+- **Bibliotecário:** tudo isso, mais o CRUD completo de livros, empréstimos (registrar, devolver, alterar prazo e excluir) e leitores.
 
 ## Banco de dados
 
-O sistema utiliza três tabelas principais:
-
-- `profiles`: dados e tipo de usuário.
-- `books`: informações dos livros.
-- `loans`: registros de empréstimos.
-
-A configuração do banco, incluindo tabelas, gatilhos, funções e políticas de segurança, está em `supabase/setup.sql`.
+Três tabelas: `profiles` (usuários e tipo de conta), `books` (acervo) e `loans` (empréstimos, ligando usuário e livro). 
 
 ## Segurança
 
-- Variáveis de ambiente protegidas pelo `.gitignore`.
-- Autenticação pelo Supabase.
-- Controle de acesso por RLS (Row-Level Security).
-- Chave `service_role` não utilizada no front-end.
+- URL e chave ficam no `.env`, que está no `.gitignore`. Na Vercel, ficam em Environment Variables.
+- O site usa só a chave `anon` (pública). Quem protege os dados é o RLS: o leitor só vê os próprios empréstimos e só o bibliotecário altera o acervo.
 
-## Como executar
+## Dificuldades que tive
 
-Requisitos: Node.js LTS e um projeto configurado no Supabase.
-
-```bash
-npm install
-npm run dev
-```
-
-Configure as variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no `.env` e execute o arquivo `supabase/setup.sql` no SQL Editor do Supabase.
-
-A aplicação ficará disponível em `http://localhost:5173`.
-
-## Deploy
-
-Aplicação publicada na Vercel, com integração ao repositório GitHub e variáveis de ambiente configuradas.
-
-**Site:** 
-
-## Aprendizados
-
-O desenvolvimento permitiu praticar integração entre front-end e banco de dados em nuvem, operações CRUD, autenticação, políticas de segurança e publicação de aplicações web.
-
-## Uso de IA
-
-Usei o Claude como apoio no desenvolvimento, especificamente para me auxiliar nas correções do "Esqueci minha senha", alterar Leitor para Admin direto do Supabase e a corrigir erros na aba de emprestimos.
+- O `npm` não rodava: precisei instalar o Node.js e liberar scripts no PowerShell.
+- Devolver, alterar prazo e excluir pareciam não funcionar: o RLS bloqueava sem mostrar erro. Corrigi as políticas e o site agora avisa quando isso acontece.
+- O "esqueci minha senha" ficou incompleto: o plano gratuito limita e-mails e trocar o modelo exige SMTP próprio.
