@@ -11,7 +11,7 @@ O BookLoan é uma biblioteca virtual. O leitor consulta o acervo e pede um livro
 
 ## Como acessar
 
-Site publicado: 
+Site publicado: https://bookloan.vercel.app/
 Para rodar localmente: configure o `.env` (veja o `.env.example`), rode `npm install` e depois `npm run dev`.
 
 ## Tecnologias
