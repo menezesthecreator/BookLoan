@@ -3,7 +3,6 @@
 Sistema web de gerenciamento de empréstimos de livros, desenvolvido para o Projeto Final da disciplina de Redes de Computadores e Cloud Computing (FICR).
 
 **Equipe:** Heloisa Vitória Menezes de Araújo, Gabriel Vilela e Marcelo Henrique. 
-**Minha parte:** Aplicação web (Parte 2).
 
 ## Sobre o projeto
 
